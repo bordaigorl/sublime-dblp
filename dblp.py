@@ -11,7 +11,7 @@ import threading
 DEBUG = False
 
 APP_ID = "st4dblpplugin"
-VERSION = "3.1.3"
+VERSION = "3.2.1"
 
 def LOG(m):
     if DEBUG:
