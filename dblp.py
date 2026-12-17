@@ -70,7 +70,7 @@ def getFieldText(field, default=""):
 
 def dblp_search_url(query, max_hits):
     query = urlquote(query.replace("'", " ").replace(",", " "))
-    return f"http://dblp.dagstuhl.de/search/publ/api?app={APP_ID}_{VERSION}&format=json&q={query}&h={max_hits}"
+    return f"https://api.dblp.org/v1/search/publ/api?app={APP_ID}_{VERSION}&format=json&q={query}&h={max_hits}"
 
 def dblp_fetch(url):
     data = urlopen(url).read().decode()
@@ -264,7 +264,7 @@ class DblpInsertCitation(DblpSearchCommand):
                 format = FORMAT_MAP.get(format, format)
                 key = entry["key"]
                 # url = "http://dblp.org/rec/%s/%s" % (format, entry['key'])
-                url = f'https://dblp.org/rec/{key}.bib?param={format}&app={APP_ID}_{VERSION}'
+                url = f'https://api.dblp.org/v1/rec/{key}.bib?param={format}&app={APP_ID}_{VERSION}'
                 LOG(url)
                 try:
                     data = urlopen(url).read()
